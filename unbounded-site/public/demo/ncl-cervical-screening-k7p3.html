@@ -355,9 +355,9 @@ show("home");
 
 <script>
 (function () {
-  const HASH = "3a441309a9a5bde0419bbdfef0ad80068e83a7e96a905b8e21b989469ca15365";
+  const HASH = "9e41f8078ab234601b136dc8935fae492402d79f3dd24f473a950c872fd3e809";
   const gate = document.getElementById("gate");
-  try { if (sessionStorage.getItem("cs-ok-2") === "1") gate.hidden = true; } catch (e) {}
+  try { if (sessionStorage.getItem("cs-ok-3") === "1") gate.hidden = true; } catch (e) {}
   async function sha(t) {
     const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
     return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
@@ -367,7 +367,7 @@ show("home");
     const v = document.getElementById("code").value.trim().toLowerCase();
     if (await sha(v) === HASH) {
       gate.hidden = true;
-      try { sessionStorage.setItem("cs-ok-2", "1"); } catch (e) {}
+      try { sessionStorage.setItem("cs-ok-3", "1"); } catch (e) {}
     } else {
       document.getElementById("gateerr").textContent = "That code does not match. Check your email and try again.";
     }
