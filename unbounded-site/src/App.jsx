@@ -667,9 +667,9 @@ export default function App({initialPage}){
           <div className="grid3">{ORG_SERVICES.map(([n,t,d,items])=><div className="svc" key={n}><div className="num">{n}</div><h3>{t}</h3><p>{d}</p><ul>{items.map(x=><li key={x}>{x}</li>)}</ul></div>)}</div>
         </div></section>
         <section style={{background:"var(--ink)"}}><div className="wrap">
-          <div className="eyebrow">Founder's track record</div>
-          <h2 className="h2" style={{color:"var(--cream)"}}>Results Robyna delivered before founding Unbounded Spac3s.</h2>
-          <p style={{color:"var(--muted-l)",fontSize:16,marginTop:14,maxWidth:640}}>From her employed programme and operations roles in the NHS and with NHS suppliers. This is the experience she brings to every project.</p>
+          <div className="eyebrow">Track record</div>
+          <h2 className="h2" style={{color:"var(--cream)"}}>Founder's track record before Unbounded Spac3s.</h2>
+          <p style={{color:"var(--muted-l)",fontSize:16,marginTop:14,maxWidth:640}}>From her employed programme and operations roles in healthcare and SaaS.</p>
           <div className="stats">{ORG_RESULTS.map(([n,t])=><div className="stat" key={t}><b>{n}</b><span>{t}</span></div>)}</div>
         </div></section>
         <section style={{background:"var(--white)"}}><div className="wrap aboutstrip">
