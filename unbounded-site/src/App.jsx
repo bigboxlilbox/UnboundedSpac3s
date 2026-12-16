@@ -308,7 +308,7 @@ const ORG_RESULTS=[
   ["£1.2M","saved through staffing spend and roster controls across a large public health system"],
   ["20%","cut in agency spend through a procurement data review"],
   ["5","large NHS trusts supported through supplier-side system implementations and upgrades"],
-  ["120","template packs written and maintained to a written quality standard"],
+  ["£81K","incentive scheme payments designed and run across GP practices, in three phases"],
 ];
 const ORG_TERMS=["Fixed-price packages or a day rate, agreed in writing before work starts","Happy to work as a subcontractor, associate or part of a partnered bid","A named lead for the whole piece of work, with regular check-ins","Everything handed over in formats your team already uses"];
 
@@ -667,8 +667,9 @@ export default function App({initialPage}){
           <div className="grid3">{ORG_SERVICES.map(([n,t,d,items])=><div className="svc" key={n}><div className="num">{n}</div><h3>{t}</h3><p>{d}</p><ul>{items.map(x=><li key={x}>{x}</li>)}</ul></div>)}</div>
         </div></section>
         <section style={{background:"var(--ink)"}}><div className="wrap">
-          <div className="eyebrow">Track record</div>
-          <h2 className="h2" style={{color:"var(--cream)"}}>Results from large, complex organisations.</h2>
+          <div className="eyebrow">Founder's track record</div>
+          <h2 className="h2" style={{color:"var(--cream)"}}>Results Robyna delivered before founding Unbounded Spac3s.</h2>
+          <p style={{color:"var(--muted-l)",fontSize:16,marginTop:14,maxWidth:640}}>From her employed programme and operations roles in the NHS and with NHS suppliers. This is the experience she brings to every project.</p>
           <div className="stats">{ORG_RESULTS.map(([n,t])=><div className="stat" key={t}><b>{n}</b><span>{t}</span></div>)}</div>
         </div></section>
         <section style={{background:"var(--white)"}}><div className="wrap aboutstrip">
@@ -729,6 +730,7 @@ export default function App({initialPage}){
         <section style={{background:"var(--ink)"}}><div className="wrap">
           <div className="eyebrow">Results</div>
           <h2 className="h2" style={{color:"var(--cream)"}}>What that work delivered.</h2>
+          <p style={{color:"var(--muted-l)",fontSize:16,marginTop:14,maxWidth:640}}>Delivered by founder Robyna Allen in employed NHS and NHS supplier roles, before Unbounded Spac3s.</p>
           <div className="stats">{NHS_RESULTS.map(([n,t])=><div className="stat" key={t}><b>{n}</b><span>{t}</span></div>)}</div>
         </div></section>
         <section style={{background:"var(--white)"}}><div className="wrap">
