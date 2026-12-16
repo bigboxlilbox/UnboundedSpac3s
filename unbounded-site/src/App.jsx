@@ -149,6 +149,11 @@ const CSS = `
 .u .calbar span{color:var(--muted-l);font-size:13px;margin:0 auto}
 .u .contactcard{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:34px 30px;box-shadow:0 14px 36px rgba(20,17,14,.08)}
 .u .contactcard a.gold{display:inline-block}
+.u .cflabel{display:block;font-size:12.5px;color:var(--muted);margin:14px 0 6px;font-weight:500}
+.u .cfinput{width:100%;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:15px;color:var(--text);resize:vertical}
+.u .cfinput:focus{outline:none;border-color:var(--gold)}
+.u .cfrow{display:flex;gap:12px}
+@media(max-width:480px){.u .cfrow{flex-direction:column;gap:0}}
 .u .calbody{padding:40px 20px;text-align:center}
 .u .caldash{border:2px dashed var(--line-g);border-radius:10px;padding:30px 18px;color:var(--muted);font-size:14px}
 .u .caldash b{display:block;color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:12px}
@@ -271,6 +276,20 @@ export default function App(){
   const [quizEmail,setQuizEmail]=useState("");
   const [quizSent,setQuizSent]=useState(false);
   const [menuOpen,setMenuOpen]=useState(false);
+  const [cf,setCf]=useState({type:"general",name:"",email:"",business:"",message:"",times:"",format:"Either"});
+  const cfField=(k,v)=>setCf(c=>({...c,[k]:v}));
+  const sendContact=()=>{
+    if(!cf.name.trim()||!cf.email.includes("@"))return;
+    let subject,body;
+    if(cf.type==="book"){
+      subject="Discovery call | "+cf.name;
+      body=`Hi Ruby,\n\nI'd like to book a discovery call.\n\nName: ${cf.name}\nEmail: ${cf.email}\nAbout my business: ${cf.business}\nTimes that suit me: ${cf.times}\nPrefer: ${cf.format}\n\nThanks!`;
+    }else{
+      subject="Enquiry | "+cf.name;
+      body=`Hi Ruby,\n\nName: ${cf.name}\nEmail: ${cf.email}\n\n${cf.message}`;
+    }
+    window.location.href=`mailto:hello@unboundedspac3s.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
   const go=(p,anchor)=>{setPage(p);setTimeout(()=>{anchor?document.getElementById(anchor)?.scrollIntoView({behavior:"smooth"}):window.scrollTo({top:0,behavior:"smooth"});},30);};
   const findStart=async()=>{
     if(!desc.trim())return;
@@ -391,11 +410,31 @@ export default function App(){
             <div className="btags">{["No obligation","20 minutes","100% free","Zoom or phone"].map(t=><span className="btag" key={t}>{t}</span>)}</div></div>
           <div className="contactcard">
             <div className="eyebrow" style={{color:"var(--gold)"}}>Get in touch</div>
-            <h3 className="s" style={{fontSize:28,margin:"10px 0 6px"}}>Email us to book.</h3>
-            <p style={{color:"var(--muted)",fontSize:15,marginBottom:22}}>Drop us a line and we'll come straight back to set up your free call. No forms, no faff.</p>
-            <a className="btn gold" href="mailto:hello@unboundedspac3s.com?subject=Discovery%20call%20%7C%20Unbounded%20Spac3s&body=Hi%20Ruby%2C%0A%0AI'd%20love%20to%20book%20a%20discovery%20call.%20Here's%20a%20bit%20about%20my%20business%3A%0A%0A">Email to book your call →</a>
-            <a href="mailto:hello@unboundedspac3s.com" style={{display:"block",marginTop:18,color:"var(--text)",fontSize:16,fontWeight:600,textDecoration:"none"}}>hello@unboundedspac3s.com</a>
-            <p style={{color:"var(--muted)",fontSize:13,marginTop:6}}>We usually reply within a day.</p>
+            <h3 className="s" style={{fontSize:28,margin:"10px 0 16px"}}>Send us a message.</h3>
+            <label className="cflabel">What's this about?</label>
+            <select className="cfinput" value={cf.type} onChange={e=>cfField("type",e.target.value)}>
+              <option value="general">General enquiry</option>
+              <option value="book">Book a discovery call</option>
+            </select>
+            <div className="cfrow">
+              <div style={{flex:1}}><label className="cflabel">Your name</label><input className="cfinput" value={cf.name} onChange={e=>cfField("name",e.target.value)} placeholder="Jane Smith"/></div>
+              <div style={{flex:1}}><label className="cflabel">Your email</label><input className="cfinput" type="email" value={cf.email} onChange={e=>cfField("email",e.target.value)} placeholder="you@email.com"/></div>
+            </div>
+            {cf.type==="book"?(<>
+              <label className="cflabel">A little about your business</label>
+              <textarea className="cfinput" rows={2} value={cf.business} onChange={e=>cfField("business",e.target.value)} placeholder="What you do, and what you'd like help with"/>
+              <label className="cflabel">A few times that suit you</label>
+              <input className="cfinput" value={cf.times} onChange={e=>cfField("times",e.target.value)} placeholder="e.g. Tue afternoon, Thu morning, Fri after 2pm"/>
+              <label className="cflabel">Prefer</label>
+              <select className="cfinput" value={cf.format} onChange={e=>cfField("format",e.target.value)}>
+                <option>Either</option><option>Zoom</option><option>Phone</option>
+              </select>
+            </>):(<>
+              <label className="cflabel">Your message</label>
+              <textarea className="cfinput" rows={4} value={cf.message} onChange={e=>cfField("message",e.target.value)} placeholder="How can we help?"/>
+            </>)}
+            <button className="btn gold" style={{width:"100%",marginTop:18}} onClick={sendContact}>{cf.type==="book"?"Send & book my call →":"Send message →"}</button>
+            <p style={{color:"var(--muted)",fontSize:13,marginTop:14,textAlign:"center"}}>Or email <a href="mailto:hello@unboundedspac3s.com" style={{color:"var(--text)",fontWeight:600}}>hello@unboundedspac3s.com</a> · we reply within a day.</p>
           </div>
         </div></section>
       </>}
