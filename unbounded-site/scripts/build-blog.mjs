@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const POSTS_DIR = path.join(ROOT, "content", "blog");
 const DIST = path.join(ROOT, "dist");
 
-const SITE = "https://unboundedspac3s.com";
+const SITE = "https://www.unboundedspac3s.com";
 const SITE_NAME = "Unbounded Spac3s";
 const AUTHOR = "Unbounded Spac3s";
 const DEFAULT_IMAGE = SITE + "/og-image.png";

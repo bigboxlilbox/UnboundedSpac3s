@@ -342,7 +342,7 @@ const pageFromLocation=()=>{
   return PATH_TO_PAGE[p]||"home";
 };
 const setMeta=(page)=>{
-  const m=PAGES[page]||PAGES.home;const url="https://unboundedspac3s.com"+m.path;
+  const m=PAGES[page]||PAGES.home;const url="https://www.unboundedspac3s.com"+m.path;
   document.title=m.title;
   const set=(sel,attr,val)=>{const el=document.querySelector(sel);if(el)el.setAttribute(attr,val);};
   set('meta[name="description"]',"content",m.desc);

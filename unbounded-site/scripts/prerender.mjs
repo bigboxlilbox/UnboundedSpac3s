@@ -13,7 +13,7 @@ import { renderToString } from "react-dom/server";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const SSR = path.join(ROOT, "dist-ssr");
-const SITE = "https://unboundedspac3s.com";
+const SITE = "https://www.unboundedspac3s.com";
 
 const entry = fs.readdirSync(SSR).find((f) => /^App\.(m?js)$/.test(f));
 if (!entry) {
