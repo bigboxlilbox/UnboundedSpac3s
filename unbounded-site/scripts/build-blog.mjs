@@ -15,7 +15,7 @@ const DIST = path.join(ROOT, "dist");
 const SITE = "https://www.unboundedspac3s.com";
 const SITE_NAME = "Unbounded Spac3s";
 const AUTHOR = "Unbounded Spac3s";
-const DEFAULT_IMAGE = SITE + "/og-image.png";
+const DEFAULT_IMAGE = SITE + "/og-image-v2.png";
 const PIN_IMAGE = SITE + "/pin-image.jpg";
 
 // Pages from the main site to keep in the sitemap
