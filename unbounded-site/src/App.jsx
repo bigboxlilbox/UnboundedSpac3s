@@ -228,6 +228,20 @@ const CSS = `
 .u .qcard span{display:block;margin-top:16px;font-size:13px;color:var(--muted-l);letter-spacing:.04em}
 .u .co{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:18px;max-width:680px}
 .u .tlink{background:none;border:none;color:var(--gold);cursor:pointer;font-family:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:3px;padding:0}
+.u .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.u .chip{border:1px solid var(--line-g);background:var(--paper);border-radius:40px;padding:12px 24px;font-family:'Instrument Serif',serif;font-size:22px}
+.u .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+@media(max-width:900px){.u .stats{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.u .stats{grid-template-columns:1fr}}
+.u .stat{border-top:2px solid var(--gold);padding-top:16px}
+.u .stat b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:46px;line-height:1;color:var(--gold-br)}
+.u .stat span{display:block;margin-top:10px;font-size:14.5px;color:var(--muted-l)}
+.u .aud{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+@media(max-width:860px){.u .aud{grid-template-columns:1fr}}
+.u .orgband{background:var(--ink);color:var(--cream)}
+.u .orgband .in{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+@media(max-width:860px){.u .orgband .in{grid-template-columns:1fr;gap:20px}}
+.u .orgband p{color:var(--muted-l);font-size:16.5px;margin-top:14px;max-width:560px}
 /* nhs */
 .u .xlist{list-style:none;margin-top:22px;max-width:720px}
 .u .xlist li{padding:12px 0 12px 22px;border-top:1px solid var(--line);position:relative;font-size:16px}
@@ -275,10 +289,28 @@ const INSIDE=["Setup and compliance checklist","Service menu with pricing","Clie
 // Add quotes here as they come in, e.g. ["What they said.","Name, business"]. The section stays hidden while this is empty.
 const TESTIMONIALS=[];
 
-const WORK=[
-  ["Strategy consultancy","Plan In","Plan In helps councils across England produce their strategies and local plans. We built their onboarding pack, report and document templates, and the processes and SOPs behind the work."],
-  ["Events","A London cultural festival","An annual festival in London welcoming around 1,200 people. We built the full event planning and operations suite, the council application documents covering traffic, risk and fire safety, and a sponsorship prospectus for the next edition."],
+const INDUSTRIES=["Healthcare","Planning and strategy","Events","Accountancy"];
+
+const ORG_AUDIENCES=[
+  ["Public bodies and councils","Guidance, toolkits and practical resources, plus programme support for new services and changes in how work is done."],
+  ["Charities and community organisations","Set-up and delivery support for funded projects, so the paperwork, reporting and volunteers are in order from the start."],
+  ["Health and health tech","Implementation, mobilisation and adoption support for NHS teams and the suppliers rolling out into them."],
 ];
+const ORG_SERVICES=[
+  ["01","Guidance and toolkit production","Turning research, policy or lessons learned into short, well-designed resources people will use. Structured, plain English and built to a written quality standard.",["Practical guides and toolkits","Modular resources for different audiences","Templates, checklists and quick guides"]],
+  ["02","Implementation and mobilisation","Getting a new system, service or team live and working. Planning, onboarding, SOPs and training, through go-live and handover.",["Go-live and mobilisation plans","Onboarding packs and SOPs","Staff training and handover"]],
+  ["03","Change, adoption and AI training","Practical training that gets people using new tools in their everyday work, including Microsoft Copilot and Power Automate, with set-up and adoption tracking.",["Hands-on AI and digital training","Tool set-up and workflows","Adoption measures and follow-up"]],
+  ["04","Funded project delivery","For grant-funded and incentive programmes. Project plans and trackers, participant comms, claim and evidence forms, payment tracking and funder reporting.",["Project plan and tracker","Volunteer, consent and claim forms","Progress and evaluation reports"]],
+  ["05","Event operations","Planning and running events from first brief to the day itself, including the documents councils and venues ask for.",["Event plans and run of show","Supplier and delegate management","Event, traffic and risk documents"]],
+  ["06","Process and spend review","A close look at the data to find where money and time are going, then fixes to the processes behind it and a plan your team can follow.",["Data and process review","Savings identified and costed","Plan and documentation for the fix"]],
+];
+const ORG_RESULTS=[
+  ["£1.2M","saved through staffing spend and roster controls across a large public health system"],
+  ["20%","cut in agency spend through a procurement data review"],
+  ["5","large NHS trusts supported through supplier-side system implementations and upgrades"],
+  ["120","template packs written and maintained to a written quality standard"],
+];
+const ORG_TERMS=["Fixed-price packages or a day rate, agreed in writing before work starts","Happy to work as a subcontractor, associate or part of a partnered bid","A named lead for the whole piece of work, with regular check-ins","Everything handed over in formats your team already uses"];
 
 const NHS_PACKAGES=[
   ["01","System and process implementation","For a new system or way of working that needs to stick. Mapping how the work runs today, designing the new process, training staff and seeing it through go-live. Also suits health tech companies rolling out in a trust.","Typically 6 to 12 weeks"],
@@ -288,6 +320,7 @@ const NHS_PACKAGES=[
   ["05","Workshops and planning sessions","Away days, or turning a messy idea into a plan with owners and dates. Half or full day, including preparation and the action plan afterwards.","Half or full day"],
 ];
 const NHS_EXPERIENCE=["managing large services and programmes funded by NHS England","reducing spend through data analysis and new systems and processes","embedding a new workforce, the clinical ARRS roles in primary care, through programme management","designing and running the payment process for a cancer screening incentive scheme across GP practices","working with ICBs, NHS England, public health teams and local councillors","setting up training and creating inductions for volunteers","recruiting nurses into London hospitals, where it all started in 2013"];
+const NHS_RESULTS=[["£1.2M","saved through staffing spend and roster controls"],["20%","cut in agency spend through a procurement data review"],["5","large NHS trusts supported through supplier-side system implementations and upgrades"],["£81K","incentive scheme payments designed and run across GP practices, in three phases"]];
 const NHS_STEPS=[["A short call.","20 minutes on Teams to understand what you need, your deadline and who signs it off."],["A written quote within three working days.","A fixed price for a defined package, or a day rate for ongoing support."],["Terms agreed first.","Nothing starts until the scope is agreed in writing."],["Regular check-ins.","You see progress at agreed points, so there are no surprises at sign-off."],["Handover.","Everything your team needs to carry it on without outside help."]];
 
 // Page addresses, titles and descriptions (also used by scripts/prerender.mjs)
@@ -295,11 +328,12 @@ export const PAGES={
   home:{path:"/",title:"Unbounded Spac3s | Business Templates and Operations Support for UK Founders",desc:"Ready-made, editable Word templates for UK businesses across seven sectors, from £17, plus hands-on operations support: business setup, processes, branded documents and consultancy."},
   templates:{path:"/templates",title:"Business Document Templates for UK Businesses | Unbounded Spac3s",desc:"Editable Word template packs for beauty, creatives, events, food and hospitality, trades and property, online and coaching. Contracts, pricing, compliance and launch plans from £17."},
   services:{path:"/services",title:"Operations and Business Setup Services for Founders | Unbounded Spac3s",desc:"Business setup and planning, workflow and process design, branded client documents, operations overhauls and ongoing consultancy for UK founders. Free 20-minute discovery call."},
+  organisations:{path:"/organisations",title:"Programme, Operations and Toolkit Support for Public Bodies, Charities and Health Organisations | Unbounded Spac3s",desc:"Guidance and toolkit production, implementation and mobilisation, AI and digital adoption training, funded project delivery, event operations and process reviews for councils, charities and health organisations."},
   about:{path:"/about",title:"About Unbounded Spac3s | Founded by Robyna Allen",desc:"Unbounded Spac3s was founded by Robyna Allen, who has spent fifteen years leading programmes and operations, to give founders and growing businesses clear documents, working processes and practical support."},
   nhs:{path:"/nhs",title:"Programme and Operations Support for NHS and Health Teams | Unbounded Spac3s",desc:"System and process implementation, spend reviews, workforce mobilisation, funded programme delivery and workshops for NHS and health teams, backed by over a decade of NHS experience."},
   quiz:{path:"/starting-out",title:"Starting a Business? Find Your Direction | Unbounded Spac3s",desc:"Thinking about starting a business in the UK? Answer six quick questions and get a direction and a practical starting point. Free and takes about a minute."},
 };
-const PATH_TO_PAGE={"/":"home","/templates":"templates","/services":"services","/about":"about","/nhs":"nhs","/starting-out":"quiz","/quiz":"quiz","/find-your-fit":"quiz"};
+const PATH_TO_PAGE={"/":"home","/templates":"templates","/services":"services","/about":"about","/organisations":"organisations","/nhs":"nhs","/starting-out":"quiz","/quiz":"quiz","/find-your-fit":"quiz"};
 const pageFromLocation=()=>{
   if(typeof window==="undefined")return "home";
   const q=new URLSearchParams(window.location.search).get("page");
@@ -356,7 +390,7 @@ const Footer=({go})=>(
       <div><div className="logo s">Unbounded <i style={{color:"var(--gold)",fontStyle:"italic"}}>Spac3s</i></div>
         <p className="ftag">Practical tools, templates and systems to help founders get organised, present professionally and run more smoothly.</p></div>
       <div className="fcol"><h5>Templates</h5><a href="/templates" onClick={e=>{e.preventDefault();go("templates");}}>Single packs</a><a href="/templates" onClick={e=>{e.preventDefault();go("templates","bundles");}}>Bundles</a><a href="/templates" onClick={e=>{e.preventDefault();go("templates","grow");}}>Scale-up & global</a><a href="/starting-out" onClick={e=>{e.preventDefault();go("quiz");}}>Starting out?</a></div>
-      <div className="fcol"><h5>Services</h5><a href="/services" onClick={e=>{e.preventDefault();go("services");}}>What we do</a><a href="/services" onClick={e=>{e.preventDefault();go("services","process");}}>How it works</a><a href="/nhs" onClick={e=>{e.preventDefault();go("nhs");}}>NHS & Health</a><a href="/services" onClick={e=>{e.preventDefault();go("services","book");}}>Book a call</a></div>
+      <div className="fcol"><h5>Services</h5><a href="/services" onClick={e=>{e.preventDefault();go("services");}}>What we do</a><a href="/services" onClick={e=>{e.preventDefault();go("services","process");}}>How it works</a><a href="/organisations" onClick={e=>{e.preventDefault();go("organisations");}}>For organisations</a><a href="/nhs" onClick={e=>{e.preventDefault();go("nhs");}}>NHS & Health</a><a href="/services" onClick={e=>{e.preventDefault();go("services","book");}}>Book a call</a></div>
       <div className="fcol"><h5>Company</h5><a href="/about" onClick={e=>{e.preventDefault();go("about");}}>About</a><a href="/blog">Blog</a><a href="/" onClick={e=>{e.preventDefault();go("home","faq");}}>FAQ</a><a href="/services" onClick={e=>{e.preventDefault();go("services","book");}}>Contact</a><a href="https://payhip.com/UnboundedSpac3s" target="_blank" rel="noopener">Shop</a></div>
     </div>
     <div className="fbot"><span>© {new Date().getFullYear()} Unbounded Spac3s, a trading name of bigBOXLILbox Ltd (company no. 12522653)</span><span><a href="/privacy" style={{color:"inherit"}}>Privacy</a> &nbsp;·&nbsp; <a href="/terms" style={{color:"inherit"}}>Terms</a> &nbsp;·&nbsp; <a href="mailto:hello@unboundedspac3s.com" style={{color:"inherit"}}>hello@unboundedspac3s.com</a></span></div>
@@ -367,7 +401,7 @@ const AboutStrip=({go,bg="var(--white)"})=>(
   <section style={{background:bg}}><div className="wrap aboutstrip">
     <div><div className="eyebrow">About us</div><h2 className="h2">Fifteen years of making organisations run well.</h2></div>
     <div><p>Unbounded Spac3s was founded by Robyna Allen, who has led programmes and operations in large, complex organisations since 2011. That experience now goes into every template pack and every project for founders and growing businesses.</p>
-      <p>Recent work includes onboarding packs, templates and SOPs for a consultancy that supports councils across England, and the full planning and operations suite for a London cultural festival.</p>
+      <p>We've worked across healthcare, planning and strategy, events and accountancy, for organisations of every size, from sole traders to large public services.</p>
       <button className="btn ghost" style={{marginTop:22}} onClick={()=>go("about")}>More about us →</button></div>
   </div></section>
 );
@@ -392,6 +426,9 @@ export default function App({initialPage}){
     if(cf.type==="book"){
       subject="Discovery call | "+cf.name;
       body=`Hi Ruby,\n\nI'd like to book a discovery call.\n\nName: ${cf.name}\nEmail: ${cf.email}\nAbout my business: ${cf.business}\nTimes that suit me: ${cf.times}\nPrefer: ${cf.format}\n\nThanks!`;
+    }else if(cf.type==="org"){
+      subject="Organisation enquiry | "+cf.name;
+      body=`Hi Ruby,\n\nName: ${cf.name}\nEmail: ${cf.email}\n\n${cf.message}`;
     }else{
       subject="Enquiry | "+cf.name;
       body=`Hi Ruby,\n\nName: ${cf.name}\nEmail: ${cf.email}\n\n${cf.message}`;
@@ -438,9 +475,9 @@ export default function App({initialPage}){
         <div className="nlinks">
           {navLink("templates","Templates")}
           {navLink("services","Services")}
+          {navLink("organisations","Organisations")}
           {navLink("about","About")}
           <a href="/blog">Blog</a>
-          {navLink("quiz","Starting out?")}
           {navLink("services","Book a Call","book")}
           <a href="/templates" className="start" onClick={e=>{e.preventDefault();go("templates");}}>Shop Now</a>
           <button className="nav-mobile-btn" aria-label="Menu" onClick={()=>setMenuOpen(o=>!o)}>{menuOpen?"\u2715":"\u2630"}</button>
@@ -449,6 +486,7 @@ export default function App({initialPage}){
       {menuOpen&&<div className="mobile-menu">
         {navLink("templates","Templates")}
         {navLink("services","Services")}
+        {navLink("organisations","Organisations")}
         {navLink("about","About")}
         <a href="/blog">Blog</a>
         {navLink("quiz","Starting out?")}
@@ -513,6 +551,12 @@ export default function App({initialPage}){
 
         <AboutStrip go={go}/>
 
+        <section className="orgband"><div className="wrap in">
+          <div><div className="eyebrow">For organisations</div><h2 className="h2" style={{color:"var(--cream)"}}>Councils, charities and health teams too.</h2>
+            <p>Guidance and toolkits, implementation and mobilisation, AI and digital training, funded project delivery and event operations, on a fixed price or day rate.</p></div>
+          <div><button className="btn gold" onClick={()=>go("organisations")}>See how we support organisations →</button></div>
+        </div></section>
+
         <section id="faq" style={{background:"var(--cream)"}}><div className="wrap faqwrap">
           <div><div className="eyebrow">FAQ</div><h2 className="h2">Common questions.</h2><p className="sub">Everything founders ask before getting started.</p>
             <button className="btn dark" onClick={()=>go("services","book")} style={{marginTop:22}}>Still unsure? Book a free call →</button></div>
@@ -529,7 +573,7 @@ export default function App({initialPage}){
         <section id="services"><div className="wrap"><div className="eyebrow">What we do</div><h2 className="h2">Services built for how founders actually work.</h2>
           <p className="sub">Whether you need a single document, a full system build or an expert in your corner, there's an option that fits where you are.</p>
           <div className="grid3">{SERVICES.map(([num,title,d,bullets,price,dk])=><div className={"svc"+(dk?" dk":"")} key={num}><div className="num">{num}</div><h3>{title}</h3><p>{d}</p><ul>{bullets.map(b=><li key={b}>{b}</li>)}</ul><div className="from">{price}</div></div>)}</div>
-          <p className="allsectors">Working in the NHS or a health organisation? <a href="/nhs" className="tlink" onClick={e=>{e.preventDefault();go("nhs");}}>See NHS & Health support →</a></p></div></section>
+          <p className="allsectors">Public body, charity or health organisation? <a href="/organisations" className="tlink" onClick={e=>{e.preventDefault();go("organisations");}}>See support for organisations →</a></p></div></section>
         <AboutStrip go={go} bg="var(--paper)"/>
         <section id="process" style={{background:"var(--cream)"}}><div className="wrap"><div className="eyebrow">How it works</div><h2 className="h2">From first message to fully operational.</h2>
           <p className="sub">Straightforward, low-friction process. No unnecessary meetings, no surprises, just fast, quality delivery.</p>
@@ -546,6 +590,7 @@ export default function App({initialPage}){
             <select className="cfinput" value={cf.type} onChange={e=>cfField("type",e.target.value)}>
               <option value="general">General enquiry</option>
               <option value="book">Book a discovery call</option>
+              <option value="org">Organisation, tender or partnership enquiry</option>
             </select>
             <div className="cfrow">
               <div style={{flex:1}}><label className="cflabel">Your name</label><input className="cfinput" value={cf.name} onChange={e=>cfField("name",e.target.value)} placeholder="Jane Smith"/></div>
@@ -603,6 +648,38 @@ export default function App({initialPage}){
         </div></section>
       </div>}
 
+      {page==="organisations"&&<>
+        <section className="ahero" style={{background:"var(--cream)"}}><div className="wrap">
+          <div className="eyebrow">For organisations</div>
+          <h1>Programme, operations and toolkit support for <i>public bodies, charities and health teams.</i></h1>
+          <p className="sub" style={{marginTop:22}}>Practical delivery for the work that needs doing well and on time: new services and systems, funded projects, events, and guidance people will use. Scoped and priced up front, with a proper handover at the end.</p>
+          <div className="hbtns"><button className="btn dark" onClick={()=>go("services","book")}>Talk to us about a project</button><a className="btn ghost" href="mailto:hello@unboundedspac3s.com">hello@unboundedspac3s.com</a></div>
+        </div></section>
+        <section style={{background:"var(--white)"}}><div className="wrap">
+          <div className="eyebrow">Who we work with</div>
+          <h2 className="h2">Built for organisations that need it to work.</h2>
+          <div className="aud">{ORG_AUDIENCES.map(([t,d])=><div className="door" key={t}><h3>{t}</h3><p>{d}</p></div>)}</div>
+          <p className="allsectors" style={{textAlign:"left"}}>NHS and health teams: <a href="/nhs" className="tlink" onClick={e=>{e.preventDefault();go("nhs");}}>see our NHS & Health packages →</a></p>
+        </div></section>
+        <section style={{background:"var(--cream)"}}><div className="wrap">
+          <div className="eyebrow">What we deliver</div>
+          <h2 className="h2">Ways to work together.</h2>
+          <div className="grid3">{ORG_SERVICES.map(([n,t,d,items])=><div className="svc" key={n}><div className="num">{n}</div><h3>{t}</h3><p>{d}</p><ul>{items.map(x=><li key={x}>{x}</li>)}</ul></div>)}</div>
+        </div></section>
+        <section style={{background:"var(--ink)"}}><div className="wrap">
+          <div className="eyebrow">Track record</div>
+          <h2 className="h2" style={{color:"var(--cream)"}}>Results from large, complex organisations.</h2>
+          <div className="stats">{ORG_RESULTS.map(([n,t])=><div className="stat" key={t}><b>{n}</b><span>{t}</span></div>)}</div>
+        </div></section>
+        <section style={{background:"var(--white)"}}><div className="wrap aboutstrip">
+          <div><div className="eyebrow">How we work</div><h2 className="h2">Clear terms, a named lead and a proper handover.</h2></div>
+          <div><ul className="xlist" style={{marginTop:0}}>{ORG_TERMS.map(x=><li key={x}>{x}</li>)}</ul>
+            <p className="co">Unbounded Spac3s is a trading name of bigBOXLILbox Ltd, registered in England and Wales (company number 12522653), registered office 367 Caledonian Road, London N7 9DQ. Registered with the Information Commissioner's Office (ZC289394) and registered as an SME supplier on Find a Tender.</p></div>
+        </div></section>
+        <section className="cta"><div className="wrap in"><div><h2>Got a project, tender or programme in mind?</h2><p>Send us the brief or the notice and we'll tell you honestly whether we're the right fit, and how we'd approach it.</p></div>
+          <div className="cbtns"><button className="btn wbtn" onClick={()=>go("services","book")}>Get in touch</button><a className="btn obtn" href="mailto:hello@unboundedspac3s.com">Email us</a></div></div></section>
+      </>}
+
       {page==="about"&&<>
         <section className="ahero" style={{background:"var(--cream)"}}><div className="wrap">
           <div className="eyebrow">About us</div>
@@ -618,9 +695,10 @@ export default function App({initialPage}){
           </div>
         </div></section>
         <section style={{background:"var(--cream)"}}><div className="wrap">
-          <div className="eyebrow">Recent work</div>
-          <h2 className="h2">Who we've been working with.</h2>
-          <div className="work">{WORK.map(([k,t,d])=><div className="wcard" key={t}><div className="wk">{k}</div><h3>{t}</h3><p>{d}</p></div>)}</div>
+          <div className="eyebrow">Industries</div>
+          <h2 className="h2">Where we've worked.</h2>
+          <div className="chips">{INDUSTRIES.map(x=><span className="chip" key={x}>{x}</span>)}</div>
+          <p className="sub" style={{marginTop:26}}>Working with a public body, charity or health organisation? <a href="/organisations" className="tlink" onClick={e=>{e.preventDefault();go("organisations");}}>See how we support organisations →</a></p>
           {TESTIMONIALS.length>0&&<><div className="eyebrow" style={{marginTop:56}}>What clients say</div>
             <div className="quotes">{TESTIMONIALS.map(([q,who])=><div className="qcard" key={who}><p>"{q}"</p><span>{who}</span></div>)}</div></>}
           <p className="co">Unbounded Spac3s is a trading name of bigBOXLILbox Ltd, registered in England and Wales (company number 12522653), registered office 367 Caledonian Road, London N7 9DQ. Registered with the Information Commissioner's Office (ZC289394).</p>
@@ -647,6 +725,11 @@ export default function App({initialPage}){
           <div className="eyebrow">Experience</div>
           <h2 className="h2">Over a decade across primary care, secondary care and community services.</h2>
           <ul className="xlist">{NHS_EXPERIENCE.map(x=><li key={x}>{x.charAt(0).toUpperCase()+x.slice(1)}</li>)}</ul>
+        </div></section>
+        <section style={{background:"var(--ink)"}}><div className="wrap">
+          <div className="eyebrow">Results</div>
+          <h2 className="h2" style={{color:"var(--cream)"}}>What that work delivered.</h2>
+          <div className="stats">{NHS_RESULTS.map(([n,t])=><div className="stat" key={t}><b>{n}</b><span>{t}</span></div>)}</div>
         </div></section>
         <section style={{background:"var(--white)"}}><div className="wrap">
           <div className="eyebrow">How it works</div>
