@@ -19,7 +19,7 @@ const DEFAULT_IMAGE = SITE + "/og-image.png";
 const PIN_IMAGE = SITE + "/pin-image.jpg";
 
 // Pages from the main site to keep in the sitemap
-const MAIN_PAGES = ["/", "/nhs"];
+const MAIN_PAGES = ["/", "/templates", "/services", "/about", "/nhs", "/starting-out"];
 
 // Legal pages, written in content/legal and published at /privacy and /terms
 const LEGAL_DIR = path.join(ROOT, "content", "legal");
@@ -216,16 +216,17 @@ ${extra}<meta name="twitter:card" content="summary_large_image" />
 const header = (active = "blog") => `<header><div class="wrap nrow">
 <a class="logo serif" href="/">Unbounded <i>Spac3s</i></a>
 <nav class="nlinks" aria-label="Main">
-<a class="hide-m" href="/?page=quiz">Find Your Fit</a>
-<a class="hide-m" href="/?page=templates">Templates</a>
+<a class="hide-m" href="/templates">Templates</a>
+<a class="hide-m" href="/services">Services</a>
+<a class="hide-m" href="/about">About</a>
 <a${active === "blog" ? ' class="active"' : ""} href="/blog">Blog</a>
-<a class="start" href="/?page=templates">Shop Now</a>
+<a class="start" href="/templates">Shop Now</a>
 </nav>
 </div></header>`;
 
 const footer = `<footer><div class="wrap frow">
 <a class="logo serif" href="/">Unbounded <i style="color:var(--gold)">Spac3s</i></a>
-<span><a href="/blog">Blog</a> &nbsp; <a href="https://payhip.com/UnboundedSpac3s" target="_blank" rel="noopener">Shop</a> &nbsp; <a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a> &nbsp; <a href="mailto:hello@unboundedspac3s.com">hello@unboundedspac3s.com</a></span>
+<span><a href="/templates">Templates</a> &nbsp; <a href="/services">Services</a> &nbsp; <a href="/about">About</a> &nbsp; <a href="/blog">Blog</a> &nbsp; <a href="https://payhip.com/UnboundedSpac3s" target="_blank" rel="noopener">Shop</a> &nbsp; <a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a> &nbsp; <a href="mailto:hello@unboundedspac3s.com">hello@unboundedspac3s.com</a></span>
 <span>&copy; ${new Date().getFullYear()} Unbounded Spac3s, a trading name of bigBOXLILbox Ltd (company no. 12522653)</span>
 </div></footer>`;
 
@@ -328,7 +329,7 @@ ${header()}
 <h1 class="serif">Practical guides for UK founders</h1>
 <p class="lede">Clear, no-nonsense help with the documents and paperwork that keep a small business organised and protected.</p>
 </div>
-${posts.length ? `<ul class="list">${posts.map(listItem).join("")}</ul>` : `<p class="empty">New guides are on the way. In the meantime, <a href="/?page=templates">browse the templates</a>.</p>`}
+${posts.length ? `<ul class="list">${posts.map(listItem).join("")}</ul>` : `<p class="empty">New guides are on the way. In the meantime, <a href="/templates">browse the templates</a>.</p>`}
 </div></div></main>
 ${footer}
 </body>

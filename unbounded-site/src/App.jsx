@@ -36,7 +36,7 @@ const CSS = `
 .u .s{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
 .u .wrap{max-width:1180px;margin:0 auto;padding:0 30px}
 .u .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600}
-.u .eyebrow:before{content:"— ";opacity:.7}
+.u .eyebrow:before{content:"";display:inline-block;width:18px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px;opacity:.7}
 .u .h2{font-family:'Instrument Serif',serif;font-size:clamp(30px,4.6vw,52px);line-height:1.05;margin-top:14px}
 .u .sub{color:var(--muted);font-size:17px;max-width:560px;margin-top:14px}
 .u section{padding:66px 0}
@@ -47,17 +47,19 @@ const CSS = `
 /* nav */
 .u nav{position:sticky;top:0;z-index:60;background:rgba(245,241,232,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .u .nrow{display:flex;align-items:center;justify-content:space-between;height:66px}
-.u .logo{font-family:'Instrument Serif',serif;font-size:23px;cursor:pointer;background:none;border:none}
+.u .logo{white-space:nowrap;font-family:'Instrument Serif',serif;font-size:23px;cursor:pointer;background:none;border:none}
 .u .logo i{color:var(--gold);font-style:italic}
-.u .nlinks{display:flex;gap:26px;align-items:center}
-.u .nlinks button{background:none;border:none;font-family:inherit;color:var(--text);font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:500;cursor:pointer}
-.u .nlinks button:hover,.u .nlinks button.active{color:var(--gold)}
+.u .nlinks{display:flex;gap:24px;align-items:center}
+.u .nlinks a{text-decoration:none;white-space:nowrap;background:none;border:none;font-family:inherit;color:var(--text);font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:500;cursor:pointer}
+.u .nlinks a:hover,.u .nlinks a.active{color:var(--gold)}
+.u .nlinks a.start:hover{color:var(--cream);background:#000}
 .u .nlinks .start{background:var(--ink);color:var(--cream);padding:11px 22px;border-radius:40px}
 .u .nav-mobile-btn{display:none;background:none;border:none;font-size:22px;color:var(--text);cursor:pointer;line-height:1;padding:4px 2px}
 .u .mobile-menu{display:flex;flex-direction:column;padding:4px 30px 14px;background:var(--cream);border-bottom:1px solid var(--line)}
-.u .mobile-menu button{background:none;border:none;text-align:left;font-family:inherit;color:var(--text);font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;padding:14px 0;cursor:pointer;border-top:1px solid var(--line)}
-.u .mobile-menu button:hover{color:var(--gold)}
-@media(max-width:860px){.u .nlinks button:not(.start):not(.nav-mobile-btn){display:none}.u .nav-mobile-btn{display:inline-flex}}
+.u .mobile-menu a{display:block;text-decoration:none;background:none;border:none;text-align:left;font-family:inherit;color:var(--text);font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;padding:14px 0;cursor:pointer;border-top:1px solid var(--line)}
+.u .mobile-menu a:hover,.u .mobile-menu a.active{color:var(--gold)}
+@media(max-width:1020px){.u .nlinks{gap:18px}}
+@media(max-width:900px){.u .nlinks a:not(.start){display:none}.u .nav-mobile-btn{display:inline-flex}}
 /* hero */
 .u .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:auto}
 @media(max-width:860px){.u .hero{grid-template-columns:1fr;min-height:auto}}
@@ -80,7 +82,9 @@ const CSS = `
 @keyframes mv{to{transform:translateX(-50%)}}
 /* problem */
 .u .prob{background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-@media(max-width:860px){.u .prob{grid-template-columns:1fr;gap:34px}}
+.u .prob{padding-left:max(30px,calc((100% - 1180px) / 2 + 30px));padding-right:max(30px,calc((100% - 1180px) / 2 + 30px))}
+@media(max-width:860px){.u .prob{grid-template-columns:1fr;gap:34px;padding-left:20px;padding-right:20px}.u .prob .h2{font-size:34px}}
+@media(max-width:560px){.u .wrap{padding:0 20px}.u .logo{font-size:20px}.u .heroL{padding:44px 20px}.u .heroR{padding:44px 24px}.u .hero h1{font-size:44px}.u .ahero h1{font-size:38px}.u .intakebox{padding:28px 20px}}
 .u .before{background:var(--cream);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:30px}
 .u .before .bt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-l);font-weight:600;margin-bottom:16px}
 .u .brow{background:var(--white);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:11px;font-size:14.5px;color:var(--muted);display:flex;align-items:center;gap:12px}
@@ -117,7 +121,7 @@ const CSS = `
 .u .svc p{font-size:14.5px;color:var(--muted)}.u .svc.dk p{color:var(--muted-l)}
 .u .svc ul{list-style:none;margin:16px 0}
 .u .svc li{font-size:13.5px;padding:4px 0 4px 16px;position:relative}.u .svc.dk li{color:var(--cream)}
-.u .svc li:before{content:"–";position:absolute;left:0;color:var(--gold)}
+.u .svc li:before{content:"";position:absolute;left:0;top:13px;width:8px;height:1.5px;background:var(--gold)}
 .u .svc .from{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .u .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
 @media(max-width:820px){.u .doors{grid-template-columns:1fr}}
@@ -173,7 +177,7 @@ const CSS = `
 .u .cta p{margin-top:14px;max-width:430px;color:#f3ead9}
 .u .cbtns{display:flex;gap:13px;flex-wrap:wrap}
 .u .cta .wbtn{background:var(--cream);color:var(--gold);border-color:var(--cream)}.u .cta .wbtn:hover{background:#fff}
-.u .cta .obtn{border-color:rgba(255,255,255,.6);color:var(--cream)}.u .cta .obtn:hover{background:rgba(255,255,255,.12)}
+.u .cta .obtn{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}.u .cta .obtn:hover{background:rgba(255,255,255,.12)}
 /* templates page */
 .u .cat{background:var(--ink);color:var(--cream)}
 .u .cat .h2{color:var(--cream)}.u .cat .sub{color:var(--muted-l)}
@@ -195,6 +199,43 @@ const CSS = `
 .u .pcard .prow{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
 .u .pcard .pp{font-family:'Instrument Serif',serif;font-size:20px;color:var(--gold-br)}
 .u .bcard{background:linear-gradient(135deg,#2a2117,#1c1710);border:1px solid var(--line-g)}
+.u .pcard .pex{color:var(--cream);font-size:14px;margin-top:10px;opacity:.85}
+.u .pcard .pplus{color:var(--gold-br);font-size:13px;margin-top:8px}
+.u .inside{margin-top:26px;border:1px solid var(--dline);border-radius:14px;padding:18px 22px;display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
+.u .inside b{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-br);font-weight:600}
+.u .inside span{font-size:14px;color:var(--cream)}
+.u .inside span+span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);vertical-align:middle;margin-right:12px;opacity:.8}
+/* about */
+.u .aboutstrip{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+@media(max-width:860px){.u .aboutstrip{grid-template-columns:1fr;gap:24px}}
+.u .aboutstrip p{color:var(--muted);font-size:16.5px}
+.u .aboutstrip p+p{margin-top:14px}
+.u .ahero{padding:70px 0 40px}
+.u .ahero h1{font-family:'Instrument Serif',serif;font-size:clamp(40px,6vw,66px);line-height:1.02;margin-top:16px;max-width:820px}
+.u .ahero h1 i{font-style:italic;color:var(--gold)}
+.u .ahero .sub{font-size:18.5px;max-width:640px}
+.u .prose{max-width:680px}
+.u .prose p{font-size:17px;color:var(--text);margin-top:16px}
+.u .work{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+@media(max-width:760px){.u .work{grid-template-columns:1fr}}
+.u .wcard{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:28px 26px}
+.u .wcard .wk{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.u .wcard h3{font-family:'Instrument Serif',serif;font-size:25px;margin:8px 0 10px;line-height:1.15}
+.u .wcard p{font-size:15px;color:var(--muted)}
+.u .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:34px}
+.u .qcard{background:var(--ink);color:var(--cream);border-radius:16px;padding:28px 26px}
+.u .qcard p{font-family:'Instrument Serif',serif;font-style:italic;font-size:21px;line-height:1.3}
+.u .qcard span{display:block;margin-top:16px;font-size:13px;color:var(--muted-l);letter-spacing:.04em}
+.u .co{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:18px;max-width:680px}
+.u .tlink{background:none;border:none;color:var(--gold);cursor:pointer;font-family:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:3px;padding:0}
+/* nhs */
+.u .xlist{list-style:none;margin-top:22px;max-width:720px}
+.u .xlist li{padding:12px 0 12px 22px;border-top:1px solid var(--line);position:relative;font-size:16px}
+.u .xlist li:before{content:"";position:absolute;left:0;top:22px;width:9px;height:1.5px;background:var(--gold)}
+.u .olist{list-style:none;margin-top:30px;counter-reset:s;max-width:760px}
+.u .olist li{counter-increment:s;display:flex;gap:18px;padding:16px 0;border-top:1px solid var(--line);font-size:16px}
+.u .olist li:before{content:counter(s);font-family:'Instrument Serif',serif;font-style:italic;color:var(--gold);font-size:20px;flex:none;width:18px}
+.u .olist b{font-weight:600}
 .u footer{background:var(--ink);color:var(--muted-l);padding:56px 0 28px}
 .u .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
 @media(max-width:800px){.u .fgrid{grid-template-columns:1fr 1fr}}
@@ -218,8 +259,66 @@ const SERVICES = [
 const PROBLEMS=["Proposals and pitches look unprofessional, and you lose deals because of it","Operations are scattered, nothing is documented, and everything takes too long","Clients and investors don't see the business you know you're building","You're spending your best hours on admin, not on growth"];
 const DOORS=[["01","Just getting started","You've got the idea. Let's give it a backbone.",["Business setup documents","Your first templates, ready to use","A plan you can actually act on"]],["02","Up and running","You're trading. Let's tighten the engine.",["Systems and processes that hold","Branded documents, done properly","Admin that stops leaking time"]],["03","Ready to scale","It works. Let's make it bigger without breaking it.",["Strategy and positioning","Investor and partner-ready materials","Done-for-you document suites"]]];
 const STEPS=[["Discovery Call or Brief","We understand where you are and what's getting in the way. 20 minutes is usually all we need."],["Proposal & Scope","A clear scope, timeline and fixed price, no surprises. You approve before anything begins."],["Build & Deliver","Fast turnaround, high quality output, delivered in the formats you actually use."],["Implement & Grow","Everything handed over and ready to use. Ongoing support available where needed."]];
-const FAQS=[["How quickly can I see results?","Templates are ready to use the moment you download them. Done-for-you services typically deliver within 48 to 72 hours. Full operations builds take 1 to 2 weeks depending on scope."],["Do I need a big budget to get started?","Not at all. Single packs start at £17 and give immediate, practical value. A Founder Strategy Session at £125 is the ideal low-cost entry point, and it offsets against any service package."],["Are your templates editable and customisable?","Yes, everything is fully editable and delivered in Word, ready to make your own. No locked templates, no design skills required."],["Do you work with specific industries?","We cover seven sectors, from beauty and events to trades, food, creatives and online. Good operations are universal, the principles don't change by industry."],["What if I'm not sure what I need?","Book the free discovery call. We'll tell you honestly what would make the biggest difference, whether that's a £17 pack or a full engagement."]];
-const SECTORS=[["Beauty & Hair","20 packs","beauty"],["Creatives","10 packs","creatives"],["Events","20 packs","events"],["Food & Hospitality","20 packs","food"],["Trades & Property","22 packs","trades"],["Online & Coaching","22 packs","online"]];
+export const FAQS=[["How quickly can I see results?","Templates are ready to use the moment you download them. Done-for-you services typically deliver within 48 to 72 hours. Full operations builds take 1 to 2 weeks depending on scope."],["Do I need a big budget to get started?","Not at all. Single packs start at £17 and give immediate, practical value. A Founder Strategy Session at £125 is the ideal low-cost entry point, and it offsets against any service package."],["Are your templates editable and customisable?","Yes, everything is fully editable and delivered in Word, ready to make your own. No locked templates, no design skills required."],["Do you work with specific industries?","Yes. The templates cover beauty and hair, creatives, events, food and hospitality, trades and property, and online and coaching, plus the core documents every business needs. Each pack is written for how that type of business runs, with the terms and compliance points that matter in your sector. Services work the same way: we start with how your business works, not a generic checklist."],["Who is behind Unbounded Spac3s?","Unbounded Spac3s was founded by Robyna Allen, who has spent fifteen years leading programmes and operations in large organisations. It is a trading name of bigBOXLILbox Ltd, a company registered in England and Wales."],["What if I'm not sure what I need?","Book the free discovery call. We'll tell you honestly what would make the biggest difference, whether that's a £17 pack or a full engagement."]];
+// [name, pack count, Payhip key, who it's for, sector extras]
+const SECTORS=[
+  ["Beauty & Hair","10 packs","beauty","Lash and brow, nails, make-up, hair and braiding, skincare, mobile beauty and more",""],
+  ["Creatives","10 packs","creatives","Designers, photographers, videographers, writers, social media managers and more","Licensing and IP wording built in"],
+  ["Events","20 packs","events","Weddings, corporate events, festivals, pop-ups, florists, DJs, hire companies and more",""],
+  ["Food & Hospitality","20 packs","food","Street food, bakeries, cafés, caterers, B&Bs, bars, venues and more","HACCP, allergen and food-safety points built in"],
+  ["Trades & Property","22 packs","trades","Builders, electricians, plumbers, decorators, cleaners, landlords, HMOs and more","CIS, Gas Safe and Part P points where relevant"],
+  ["Online & Coaching","22 packs","online","Coaches, consultants, course creators, online sellers, VAs, agencies and more","Client agreement, GDPR and boundary wording built in"],
+];
+const PACK_TOTAL="120";
+const INSIDE=["Setup and compliance checklist","Service menu with pricing","Client scope or brief","Contract and terms","90-day launch plan"];
+
+// Add quotes here as they come in, e.g. ["What they said.","Name, business"]. The section stays hidden while this is empty.
+const TESTIMONIALS=[];
+
+const WORK=[
+  ["Strategy consultancy","Plan In","Plan In helps councils across England produce their strategies and local plans. We built their onboarding pack, report and document templates, and the processes and SOPs behind the work."],
+  ["Events","A London cultural festival","An annual festival in London welcoming around 1,200 people. We built the full event planning and operations suite, the council application documents covering traffic, risk and fire safety, and a sponsorship prospectus for the next edition."],
+];
+
+const NHS_PACKAGES=[
+  ["01","System and process implementation","For a new system or way of working that needs to stick. Mapping how the work runs today, designing the new process, training staff and seeing it through go-live. Also suits health tech companies rolling out in a trust.","Typically 6 to 12 weeks"],
+  ["02","Spend and process review","For teams who know money or time is leaking but not where. A close look at the data to find where it's going, then fixes to the processes behind it. You get clear findings, the savings available and a plan your team can follow.","Typically 3 to 4 weeks"],
+  ["03","Service and workforce mobilisation","For a new service, team or set of roles that needs to be up and running. Planning and leading the mobilisation, from recruitment and onboarding to governance and go-live, so new staff land well and stay.","Typically 3 to 6 months"],
+  ["04","Funded programme delivery","For incentive schemes and grant-funded programmes across practices or services. Setting up and running the delivery: comms to participants, claim and evidence forms, checks with your team, payment tracking and reporting back to the funder. The funds stay with you.","Runs for the life of the scheme"],
+  ["05","Workshops and planning sessions","Away days, or turning a messy idea into a plan with owners and dates. Half or full day, including preparation and the action plan afterwards.","Half or full day"],
+];
+const NHS_EXPERIENCE=["managing large services and programmes funded by NHS England","reducing spend through data analysis and new systems and processes","embedding a new workforce, the clinical ARRS roles in primary care, through programme management","designing and running the payment process for a cancer screening incentive scheme across GP practices","working with ICBs, NHS England, public health teams and local councillors","setting up training and creating inductions for volunteers","recruiting nurses into London hospitals, where it all started in 2013"];
+const NHS_STEPS=[["A short call.","20 minutes on Teams to understand what you need, your deadline and who signs it off."],["A written quote within three working days.","A fixed price for a defined package, or a day rate for ongoing support."],["Terms agreed first.","Nothing starts until the scope is agreed in writing."],["Regular check-ins.","You see progress at agreed points, so there are no surprises at sign-off."],["Handover.","Everything your team needs to carry it on without outside help."]];
+
+// Page addresses, titles and descriptions (also used by scripts/prerender.mjs)
+export const PAGES={
+  home:{path:"/",title:"Unbounded Spac3s | Business Templates and Operations Support for UK Founders",desc:"Ready-made, editable Word templates for UK businesses across seven sectors, from £17, plus hands-on operations support: business setup, processes, branded documents and consultancy."},
+  templates:{path:"/templates",title:"Business Document Templates for UK Businesses | Unbounded Spac3s",desc:"Editable Word template packs for beauty, creatives, events, food and hospitality, trades and property, online and coaching. Contracts, pricing, compliance and launch plans from £17."},
+  services:{path:"/services",title:"Operations and Business Setup Services for Founders | Unbounded Spac3s",desc:"Business setup and planning, workflow and process design, branded client documents, operations overhauls and ongoing consultancy for UK founders. Free 20-minute discovery call."},
+  about:{path:"/about",title:"About Unbounded Spac3s | Founded by Robyna Allen",desc:"Unbounded Spac3s was founded by Robyna Allen, who has spent fifteen years leading programmes and operations, to give founders and growing businesses clear documents, working processes and practical support."},
+  nhs:{path:"/nhs",title:"Programme and Operations Support for NHS and Health Teams | Unbounded Spac3s",desc:"System and process implementation, spend reviews, workforce mobilisation, funded programme delivery and workshops for NHS and health teams, backed by over a decade of NHS experience."},
+  quiz:{path:"/starting-out",title:"Starting a Business? Find Your Direction | Unbounded Spac3s",desc:"Thinking about starting a business in the UK? Answer six quick questions and get a direction and a practical starting point. Free and takes about a minute."},
+};
+const PATH_TO_PAGE={"/":"home","/templates":"templates","/services":"services","/about":"about","/nhs":"nhs","/starting-out":"quiz","/quiz":"quiz","/find-your-fit":"quiz"};
+const pageFromLocation=()=>{
+  if(typeof window==="undefined")return "home";
+  const q=new URLSearchParams(window.location.search).get("page");
+  if(q&&PAGES[q])return q;
+  const p=window.location.pathname.replace(/\/+$/,"")||"/";
+  return PATH_TO_PAGE[p]||"home";
+};
+const setMeta=(page)=>{
+  const m=PAGES[page]||PAGES.home;const url="https://unboundedspac3s.com"+m.path;
+  document.title=m.title;
+  const set=(sel,attr,val)=>{const el=document.querySelector(sel);if(el)el.setAttribute(attr,val);};
+  set('meta[name="description"]',"content",m.desc);
+  set('link[rel="canonical"]',"href",url);
+  set('meta[property="og:url"]',"content",url);
+  set('meta[property="og:title"]',"content",m.title);
+  set('meta[property="og:description"]',"content",m.desc);
+  set('meta[name="twitter:title"]',"content",m.title);
+  set('meta[name="twitter:description"]',"content",m.desc);
+};
 const BUNDLES=[["Core Essentials Bundle","£97","The six core packs every business needs, in one.","coreBundle"],["Scale-Up Bundle","£77","Five packs to take a running business to the next level.","scaleupBundle"],["Go Global Bundle","£77","Five packs to expand your business beyond the UK.","goglobalBundle"],["Growth & Global Bundle","£127","All ten scale-up and go-global packs together.","growthGlobalBundle"]];
 const INTAKE={
   beauty:{name:"Beauty & Hair",key:"beauty",tip:"Before your first client, the document that protects you most is a consultation and consent form. It records allergies and patch tests, and it's your first line of defence if anything ever goes wrong."},
@@ -256,16 +355,25 @@ const Footer=({go})=>(
     <div className="fgrid">
       <div><div className="logo s">Unbounded <i style={{color:"var(--gold)",fontStyle:"italic"}}>Spac3s</i></div>
         <p className="ftag">Practical tools, templates and systems to help founders get organised, present professionally and run more smoothly.</p></div>
-      <div className="fcol"><h5>Templates</h5><button onClick={()=>go("templates")}>Single packs</button><button onClick={()=>go("templates")}>Bundles</button><button onClick={()=>go("templates")}>Scale-up & global</button></div>
-      <div className="fcol"><h5>Services</h5><button onClick={()=>go("services")}>What we do</button><button onClick={()=>go("services","process")}>How it works</button><button onClick={()=>go("services","book")}>Book a call</button></div>
-      <div className="fcol"><h5>Company</h5><a href="https://payhip.com/UnboundedSpac3s" target="_blank" rel="noopener">Shop</a><button onClick={()=>go("home","faq")}>FAQ</button><button onClick={()=>go("services","book")}>Contact</button></div>
+      <div className="fcol"><h5>Templates</h5><a href="/templates" onClick={e=>{e.preventDefault();go("templates");}}>Single packs</a><a href="/templates" onClick={e=>{e.preventDefault();go("templates","bundles");}}>Bundles</a><a href="/templates" onClick={e=>{e.preventDefault();go("templates","grow");}}>Scale-up & global</a><a href="/starting-out" onClick={e=>{e.preventDefault();go("quiz");}}>Starting out?</a></div>
+      <div className="fcol"><h5>Services</h5><a href="/services" onClick={e=>{e.preventDefault();go("services");}}>What we do</a><a href="/services" onClick={e=>{e.preventDefault();go("services","process");}}>How it works</a><a href="/nhs" onClick={e=>{e.preventDefault();go("nhs");}}>NHS & Health</a><a href="/services" onClick={e=>{e.preventDefault();go("services","book");}}>Book a call</a></div>
+      <div className="fcol"><h5>Company</h5><a href="/about" onClick={e=>{e.preventDefault();go("about");}}>About</a><a href="/blog">Blog</a><a href="/" onClick={e=>{e.preventDefault();go("home","faq");}}>FAQ</a><a href="/services" onClick={e=>{e.preventDefault();go("services","book");}}>Contact</a><a href="https://payhip.com/UnboundedSpac3s" target="_blank" rel="noopener">Shop</a></div>
     </div>
-    <div className="fbot"><span>© 2026 Unbounded Spac3s. All rights reserved.</span><a href="mailto:hello@unboundedspac3s.com" style={{color:"inherit"}}>hello@unboundedspac3s.com</a><span>Built for founders. Designed with purpose.</span></div>
+    <div className="fbot"><span>© {new Date().getFullYear()} Unbounded Spac3s, a trading name of bigBOXLILbox Ltd (company no. 12522653)</span><span><a href="/privacy" style={{color:"inherit"}}>Privacy</a> &nbsp;·&nbsp; <a href="/terms" style={{color:"inherit"}}>Terms</a> &nbsp;·&nbsp; <a href="mailto:hello@unboundedspac3s.com" style={{color:"inherit"}}>hello@unboundedspac3s.com</a></span></div>
   </div></footer>
 );
 
-export default function App(){
-  const [page,setPage]=useState("home");
+const AboutStrip=({go,bg="var(--white)"})=>(
+  <section style={{background:bg}}><div className="wrap aboutstrip">
+    <div><div className="eyebrow">About us</div><h2 className="h2">Fifteen years of making organisations run well.</h2></div>
+    <div><p>Unbounded Spac3s was founded by Robyna Allen, who has led programmes and operations in large, complex organisations since 2011. That experience now goes into every template pack and every project for founders and growing businesses.</p>
+      <p>Recent work includes onboarding packs, templates and SOPs for a consultancy that supports councils across England, and the full planning and operations suite for a London cultural festival.</p>
+      <button className="btn ghost" style={{marginTop:22}} onClick={()=>go("about")}>More about us →</button></div>
+  </div></section>
+);
+
+export default function App({initialPage}){
+  const [page,setPage]=useState(()=>initialPage||pageFromLocation());
   const [openFaq,setOpenFaq]=useState(0);
   const [stage,setStage]=useState("running");
   const [desc,setDesc]=useState("");
@@ -290,7 +398,23 @@ export default function App(){
     }
     window.location.href=`mailto:hello@unboundedspac3s.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
-  const go=(p,anchor)=>{setPage(p);setTimeout(()=>{anchor?document.getElementById(anchor)?.scrollIntoView({behavior:"smooth"}):window.scrollTo({top:0,behavior:"smooth"});},30);};
+  const go=(p,anchor)=>{
+    const target=(PAGES[p]||PAGES.home).path+(anchor?"#"+anchor:"");
+    if(window.location.pathname+window.location.hash!==target)window.history.pushState({page:p},"",target);
+    setPage(p);setMeta(p);setMenuOpen(false);
+    setTimeout(()=>{anchor?document.getElementById(anchor)?.scrollIntoView({behavior:"smooth"}):window.scrollTo({top:0,behavior:"smooth"});},30);
+  };
+  useEffect(()=>{
+    // Old links like /?page=templates or /quiz move to the proper address
+    const p=pageFromLocation();const want=PAGES[p].path;
+    if(window.location.pathname!==want||window.location.search)window.history.replaceState({page:p},"",want+window.location.hash);
+    setMeta(p);
+    if(window.location.hash)setTimeout(()=>document.getElementById(window.location.hash.slice(1))?.scrollIntoView(),60);
+    const onPop=()=>{const np=pageFromLocation();setPage(np);setMeta(np);};
+    window.addEventListener("popstate",onPop);
+    return()=>window.removeEventListener("popstate",onPop);
+  },[]);
+  const navLink=(p,label,anchor)=><a href={PAGES[p].path+(anchor?"#"+anchor:"")} className={page===p&&!anchor?"active":""} onClick={e=>{e.preventDefault();go(p,anchor);}}>{label}</a>;
   const findStart=async()=>{
     if(!desc.trim())return;
     setLoading(true); setResult(null);
@@ -308,25 +432,28 @@ export default function App(){
   };
 
   return (
-    <div className="u"><style>{CSS}</style>
+    <div className="u"><style dangerouslySetInnerHTML={{__html:CSS}}/>
       <nav><div className="wrap nrow">
-        <button className="logo s" onClick={()=>{go("home");setMenuOpen(false);}}>Unbounded <i>Spac3s</i></button>
+        <a href="/" className="logo s" style={{textDecoration:"none",color:"inherit"}} onClick={e=>{e.preventDefault();go("home");}}>Unbounded <i>Spac3s</i></a>
         <div className="nlinks">
-          <button className={page==="quiz"?"active":""} onClick={()=>go("quiz")}>Find Your Fit</button>
-          <button className={page==="templates"?"active":""} onClick={()=>go("templates")}>Templates</button>
-          <button className={page==="services"?"active":""} onClick={()=>go("services")}>Services</button>
-          <button onClick={()=>go("services","book")}>Book a Call</button>
-          <button onClick={()=>go("home","faq")}>FAQ</button>
-          <button className="start" onClick={()=>go("templates")}>Shop Now</button>
+          {navLink("templates","Templates")}
+          {navLink("services","Services")}
+          {navLink("about","About")}
+          <a href="/blog">Blog</a>
+          {navLink("quiz","Starting out?")}
+          {navLink("services","Book a Call","book")}
+          <a href="/templates" className="start" onClick={e=>{e.preventDefault();go("templates");}}>Shop Now</a>
           <button className="nav-mobile-btn" aria-label="Menu" onClick={()=>setMenuOpen(o=>!o)}>{menuOpen?"\u2715":"\u2630"}</button>
         </div>
       </div>
       {menuOpen&&<div className="mobile-menu">
-        <button onClick={()=>{go("quiz");setMenuOpen(false);}}>Find Your Fit</button>
-        <button onClick={()=>{go("templates");setMenuOpen(false);}}>Templates</button>
-        <button onClick={()=>{go("services");setMenuOpen(false);}}>Services</button>
-        <button onClick={()=>{go("services","book");setMenuOpen(false);}}>Book a Call</button>
-        <button onClick={()=>{go("home","faq");setMenuOpen(false);}}>FAQ</button>
+        {navLink("templates","Templates")}
+        {navLink("services","Services")}
+        {navLink("about","About")}
+        <a href="/blog">Blog</a>
+        {navLink("quiz","Starting out?")}
+        {navLink("services","Book a Call","book")}
+        {navLink("home","FAQ","faq")}
       </div>}
       </nav>
 
@@ -335,7 +462,7 @@ export default function App(){
           <div className="heroL">
             <div className="eyebrow">For founders & growing businesses</div>
             <h1 className="s" style={{marginTop:22}}>Your business,<br/><i>finally</i> organised.</h1>
-            <p className="sub">Practical, ready-to-use documents that help founders present professionally, run smoothly and build with confidence, from day one.</p>
+            <p className="sub">Ready-made document templates you can use today, and hands-on operations support when you'd rather build it with someone. For UK founders who want to look professional and run smoothly from day one.</p>
             <div className="hbtns"><button className="btn dark" onClick={()=>go("templates")}>Browse Templates →</button><button className="btn ghost" onClick={()=>go("services")}>Explore Services</button></div>
             <div className="scroll">Scroll to explore</div>
           </div>
@@ -358,7 +485,7 @@ export default function App(){
           <label style={{marginTop:16}}>Tell us about your business and what's on your mind</label>
           <textarea rows={3} value={desc} onChange={e=>setDesc(e.target.value)} placeholder="e.g. I run a small mobile nail business and I keep losing track of bookings and payments…"/>
           <button className="btn gold ask" onClick={findStart} disabled={loading}>{loading?"Thinking it through…":"Show me where to start"}</button>
-          {result&&<div className="result"><div className="rlabel">Here's where I'd start you</div><h4>{result.fit==="weak"?"This one's worth a chat":(result.unknown?"Start with the foundations":result.name)}</h4><p className="rnote">{result.tip}</p>
+          {result&&<div className="result"><div className="rlabel">Here's where we'd start you</div><h4>{result.fit==="weak"?"This one's worth a chat":(result.unknown?"Start with the foundations":result.name)}</h4><p className="rnote">{result.tip}</p>
             {result.fit==="weak"?(
             <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:2}}>
               <button className="btn gold" onClick={()=>go("services","book")}>Book a free discovery call →</button>
@@ -372,7 +499,7 @@ export default function App(){
               {result.scaling&&<button className="btn" style={{border:"1px solid var(--dline)",color:"var(--cream)"}} onClick={()=>pay("scaleupPick")}>Add the Scale-Up packs →</button>}
               {result.unknown&&<button className="btn" style={{border:"1px solid var(--dline)",color:"var(--cream)"}} onClick={()=>pay("freebie")}>Free checklist</button>}
             </div>
-            <p style={{color:"var(--muted-l)",fontSize:14,marginTop:18}}>Rather talk it through first? <button onClick={()=>go("services","book")} style={{background:"none",border:"none",color:"var(--gold-br)",cursor:"pointer",fontFamily:"inherit",fontSize:14,textDecoration:"underline",padding:0}}>Book a free call with me →</button></p>
+            <p style={{color:"var(--muted-l)",fontSize:14,marginTop:18}}>Rather talk it through first? <button onClick={()=>go("services","book")} style={{background:"none",border:"none",color:"var(--gold-br)",cursor:"pointer",fontFamily:"inherit",fontSize:14,textDecoration:"underline",padding:0}}>Book a free call with us →</button></p>
             </>
             )}
           </div>}
@@ -384,10 +511,12 @@ export default function App(){
           <button className="btn gold" style={{marginTop:24}} onClick={()=>pay("freebie")}>Get the free checklist →</button>
         </div></section>
 
+        <AboutStrip go={go}/>
+
         <section id="faq" style={{background:"var(--cream)"}}><div className="wrap faqwrap">
           <div><div className="eyebrow">FAQ</div><h2 className="h2">Common questions.</h2><p className="sub">Everything founders ask before getting started.</p>
             <button className="btn dark" onClick={()=>go("services","book")} style={{marginTop:22}}>Still unsure? Book a free call →</button></div>
-          <div>{FAQS.map(([q,a],i)=>{const o=openFaq===i;return(<div className="fq" key={i}><button className="fqh" onClick={()=>setOpenFaq(o?-1:i)}>{q}<span className="chev" style={{transform:o?"rotate(45deg)":"none"}}>+</span></button>{o&&<div className="fqa">{a}</div>}</div>);})}</div>
+          <div>{FAQS.map(([q,a],i)=>{const o=openFaq===i;return(<div className="fq" key={i}><button className="fqh" onClick={()=>setOpenFaq(o?-1:i)}>{q}<span className="chev" style={{transform:o?"rotate(45deg)":"none"}}>+</span></button><div className="fqa" style={o?undefined:{display:"none"}}>{a}</div></div>);})}</div>
         </div></section>
         <section className="cta"><div className="wrap in"><div><h2>Stop building on chaos.</h2><p>Grab a pack today or book a free discovery call and start making real progress, immediately.</p></div>
           <div className="cbtns"><button className="btn wbtn" onClick={()=>go("templates")}>Browse Templates →</button><button className="btn obtn" onClick={()=>go("services","book")}>Book a Free Call</button></div></div></section>
@@ -396,10 +525,12 @@ export default function App(){
       {page==="services"&&<>
         <section style={{background:"var(--cream)"}}><div className="wrap"><div className="eyebrow">Wherever you are</div><h2 className="h2">There's a way in for every stage.</h2>
           <div className="doors">{DOORS.map(([n,t,d,items])=><div className="door" key={n}><div className="dn">{n}</div><h3>{t}</h3><p>{d}</p><ul>{items.map(x=><li key={x}>{x}</li>)}</ul></div>)}</div>
-          <p className="allsectors">For <b>every sector</b> — beauty, events, food, creatives, trades, property, online and coaching.</p></div></section>
+          <p className="allsectors">For <b>every sector</b>: beauty, events, food, creatives, trades, property, online and coaching.</p></div></section>
         <section id="services"><div className="wrap"><div className="eyebrow">What we do</div><h2 className="h2">Services built for how founders actually work.</h2>
           <p className="sub">Whether you need a single document, a full system build or an expert in your corner, there's an option that fits where you are.</p>
-          <div className="grid3">{SERVICES.map(([num,title,d,bullets,price,dk])=><div className={"svc"+(dk?" dk":"")} key={num}><div className="num">{num}</div><h3>{title}</h3><p>{d}</p><ul>{bullets.map(b=><li key={b}>{b}</li>)}</ul><div className="from">{price}</div></div>)}</div></div></section>
+          <div className="grid3">{SERVICES.map(([num,title,d,bullets,price,dk])=><div className={"svc"+(dk?" dk":"")} key={num}><div className="num">{num}</div><h3>{title}</h3><p>{d}</p><ul>{bullets.map(b=><li key={b}>{b}</li>)}</ul><div className="from">{price}</div></div>)}</div>
+          <p className="allsectors">Working in the NHS or a health organisation? <a href="/nhs" className="tlink" onClick={e=>{e.preventDefault();go("nhs");}}>See NHS & Health support →</a></p></div></section>
+        <AboutStrip go={go} bg="var(--paper)"/>
         <section id="process" style={{background:"var(--cream)"}}><div className="wrap"><div className="eyebrow">How it works</div><h2 className="h2">From first message to fully operational.</h2>
           <p className="sub">Straightforward, low-friction process. No unnecessary meetings, no surprises, just fast, quality delivery.</p>
           <div className="steps">{STEPS.map(([t,d],i)=><div className="step" key={t}><div className="circ">{i+1}</div><h4>{t}</h4><p>{d}</p></div>)}</div></div></section>
@@ -442,18 +573,19 @@ export default function App(){
       {page==="templates"&&<div className="cat">
         <div className="wrap chero"><span className="mark"/><h1 className="s">Ready-made documents.<br/><i>Buy once, use forever.</i></h1>
           <p>Professional Word templates for real UK businesses across seven sectors. Choose your business, or a bundle, and download the moment you buy.</p>
-          <div className="cstats"><div className="cstat"><b>119</b><span>PACKS</span></div><div className="cstat"><b>7</b><span>SECTORS</span></div><div className="cstat"><b>£17</b><span>FROM</span></div></div></div>
+          <div className="cstats"><div className="cstat"><b>{PACK_TOTAL}</b><span>PACKS</span></div><div className="cstat"><b>7</b><span>SECTORS</span></div><div className="cstat"><b>£17</b><span>FROM</span></div></div></div>
 
         <section style={{paddingTop:34}}><div className="wrap">
           <div className="eyebrow">Choose your business</div><h2 className="h2">Single packs, built for you.</h2>
-          <p className="sub">Pick your business type and download the exact pack. Each is a complete, editable document set, from setup and compliance to contracts and pricing.</p>
+          <p className="sub">Pick your business type and download the exact pack. Each is a complete, editable Word document set, written for how that business runs.</p>
+          <div className="inside"><b>Every sector pack includes</b>{INSIDE.map(x=><span key={x}>{x}</span>)}</div>
           <div className="pgrid">
-            {SECTORS.map(([name,meta,key])=><div className="pcard" key={key}><div className="pn">{name}</div><div className="pmeta">{meta} · pick your business type</div><div className="prow"><span className="pp">from £17</span><button className="btn gold" onClick={()=>pay(key)}>Choose your pack →</button></div></div>)}
-            <div className="pcard"><div className="pn">Core Essentials</div><div className="pmeta">6 packs · the foundations any business needs</div><div className="prow"><span className="pp">from £27</span><button className="btn gold" onClick={()=>pay("corePick")}>Choose a pack →</button></div></div>
+            {SECTORS.map(([name,meta,key,who,extra])=><div className="pcard" key={key}><div className="pn">{name}</div><div className="pmeta">{meta} · pick your business type<div className="pex">{who}</div>{extra&&<div className="pplus">+ {extra}</div>}</div><div className="prow"><span className="pp">£17</span><button className="btn gold" onClick={()=>pay(key)}>Choose your pack →</button></div></div>)}
+            <div className="pcard"><div className="pn">Core Essentials</div><div className="pmeta">6 packs · the foundations any business needs<div className="pex">Proposal and quote, client onboarding, business plan, workflows and SOPs, founder ops kit, brand and style guide</div></div><div className="prow"><span className="pp">from £27</span><button className="btn gold" onClick={()=>pay("corePick")}>Choose a pack →</button></div></div>
           </div>
         </div></section>
 
-        <section style={{paddingTop:10}}><div className="wrap">
+        <section id="grow" style={{paddingTop:10}}><div className="wrap">
           <div className="eyebrow">Grow & expand</div><h2 className="h2">For businesses ready for the next level.</h2>
           <div className="pgrid">
             <div className="pcard"><div className="pn">Scale-Up</div><div className="pmeta">Staff, finance, retention, positioning and growth</div><div className="prow"><span className="pp">from £27</span><button className="btn gold" onClick={()=>pay("scaleupPick")}>Choose a pack →</button></div></div>
@@ -461,7 +593,7 @@ export default function App(){
           </div>
         </div></section>
 
-        <section style={{paddingTop:10,paddingBottom:70}}><div className="wrap">
+        <section id="bundles" style={{paddingTop:10,paddingBottom:70}}><div className="wrap">
           <div className="eyebrow">Bundles</div><h2 className="h2">More in one, for less.</h2>
           <p className="sub">Cross-business toolkits that save you buying piece by piece.</p>
           <div className="pgrid">
@@ -470,6 +602,60 @@ export default function App(){
           <p className="allsectors" style={{color:"var(--muted-l)"}}>Prefer to browse everything? <a href="https://payhip.com/UnboundedSpac3s" target="_blank" rel="noopener" style={{color:"var(--gold-br)"}}>Visit the full shop →</a></p>
         </div></section>
       </div>}
+
+      {page==="about"&&<>
+        <section className="ahero" style={{background:"var(--cream)"}}><div className="wrap">
+          <div className="eyebrow">About us</div>
+          <h1>Built on fifteen years of making <i>organisations run well.</i></h1>
+          <p className="sub" style={{marginTop:22}}>Unbounded Spac3s gives founders and growing businesses the structure that large organisations take for granted, without the cost or the red tape.</p>
+        </div></section>
+        <section style={{background:"var(--white)"}}><div className="wrap">
+          <div className="eyebrow">Where it comes from</div>
+          <h2 className="h2">Founded by Robyna Allen.</h2>
+          <div className="prose">
+            <p>Robyna started her career in 2011 on a graduate management scheme, learning operations from the ground up with hands-on fleet management. Since then she has led programmes and operations in large public services: bringing in new systems, mobilising new teams, cutting spend through better data, and running funded programmes from the first announcement to the final payment.</p>
+            <p>Unbounded Spac3s brings that same discipline to smaller businesses. Every template pack is written for how a specific type of UK business runs. Every project is scoped and priced up front, and ends with a proper handover, so the work keeps going without us.</p>
+          </div>
+        </div></section>
+        <section style={{background:"var(--cream)"}}><div className="wrap">
+          <div className="eyebrow">Recent work</div>
+          <h2 className="h2">Who we've been working with.</h2>
+          <div className="work">{WORK.map(([k,t,d])=><div className="wcard" key={t}><div className="wk">{k}</div><h3>{t}</h3><p>{d}</p></div>)}</div>
+          {TESTIMONIALS.length>0&&<><div className="eyebrow" style={{marginTop:56}}>What clients say</div>
+            <div className="quotes">{TESTIMONIALS.map(([q,who])=><div className="qcard" key={who}><p>"{q}"</p><span>{who}</span></div>)}</div></>}
+          <p className="co">Unbounded Spac3s is a trading name of bigBOXLILbox Ltd, registered in England and Wales (company number 12522653), registered office 367 Caledonian Road, London N7 9DQ. Registered with the Information Commissioner's Office (ZC289394).</p>
+        </div></section>
+        <section className="cta"><div className="wrap in"><div><h2>Let's see what would help.</h2><p>Book a free 20-minute call, or start with a template pack today.</p></div>
+          <div className="cbtns"><button className="btn wbtn" onClick={()=>go("services","book")}>Book a Free Call</button><button className="btn obtn" onClick={()=>go("templates")}>Browse Templates →</button></div></div></section>
+      </>}
+
+      {page==="nhs"&&<>
+        <section className="ahero" style={{background:"var(--cream)"}}><div className="wrap">
+          <div className="eyebrow">NHS & Health</div>
+          <h1>Programme and operations support for <i>NHS and health teams.</i></h1>
+          <p className="sub" style={{marginTop:22}}>Over a decade of NHS experience across primary, secondary and community care. Practical support to finish the work that sits on everyone's list and nobody's diary.</p>
+          <div className="prose"><p>Knowing how the NHS works in practice makes the difference. The approval routes, the committees, the clinical voice that needs to be in the room, and a team already stretched before the new piece of work lands. Unbounded Spac3s takes the thinking off you, gets it over the line, and leaves your team set up to carry it on.</p></div>
+          <div className="hbtns"><button className="btn dark" onClick={()=>go("services","book")}>Book a call</button></div>
+        </div></section>
+        <section style={{background:"var(--white)"}}><div className="wrap">
+          <div className="eyebrow">Consultancy packages</div>
+          <h2 className="h2">Ways to work together.</h2>
+          <div className="grid3">{NHS_PACKAGES.map(([n,t,d,len])=><div className="svc" key={n}><div className="num">{n}</div><h3>{t}</h3><p>{d}</p><div className="from" style={{marginTop:16}}>{len}</div></div>)}</div>
+          <p className="sub" style={{maxWidth:760,marginTop:30}}>Each package can include the pieces that make change stick, such as SOPs, document makeovers, staff training, and digital tools like Microsoft Copilot and Power Automate. For work that doesn't fit a package, flexible support is available on a day rate.</p>
+        </div></section>
+        <section style={{background:"var(--cream)"}}><div className="wrap">
+          <div className="eyebrow">Experience</div>
+          <h2 className="h2">Over a decade across primary care, secondary care and community services.</h2>
+          <ul className="xlist">{NHS_EXPERIENCE.map(x=><li key={x}>{x.charAt(0).toUpperCase()+x.slice(1)}</li>)}</ul>
+        </div></section>
+        <section style={{background:"var(--white)"}}><div className="wrap">
+          <div className="eyebrow">How it works</div>
+          <h2 className="h2">Clear from the first call.</h2>
+          <ol className="olist">{NHS_STEPS.map(([b,t])=><li key={b}><span><b>{b}</b> {t}</span></li>)}</ol>
+        </div></section>
+        <section className="cta"><div className="wrap in"><div><h2>Got a piece of work that keeps slipping?</h2><p>Share what it is and when you need it by. If Unbounded Spac3s isn't the right fit, you'll hear that straight away, along with a pointer to someone who is.</p></div>
+          <div className="cbtns"><button className="btn wbtn" onClick={()=>go("services","book")}>Book a call</button><a className="btn obtn" href="mailto:hello@unboundedspac3s.com">Or email us</a></div></div></section>
+      </>}
 
       {page==="quiz"&&<div style={{background:"var(--ink)",minHeight:"72vh"}}><section><div className="wrap" style={{maxWidth:760}}>
         <div style={{textAlign:"center",marginBottom:30}}><div className="eyebrow" style={{color:"var(--gold)"}}>Free · about a minute</div><h2 className="h2" style={{color:"var(--cream)"}}>Not sure what to build? Find your footing.</h2><p className="sub" style={{color:"var(--muted-l)",margin:"12px auto 0"}}>A few quick taps and we'll point you toward a direction and a starting point.</p></div>
@@ -482,14 +668,14 @@ export default function App(){
           </div>
         ):(()=>{const R=quizResult(quizAns);return(
           <div className="intakebox">
-            <div className="rlabel">Here's where I'd point you</div>
+            <div className="rlabel">Here's where we'd point you</div>
             <h4 style={{fontFamily:"'Instrument Serif',serif",fontSize:26,color:"var(--cream)",margin:"6px 0 10px"}}>{R.weak?"You've got real options.":`Sounds like ${R.name}.`}</h4>
-            <p className="rnote">{R.weak?"That's genuinely worth talking through before you commit to one path. Let's have a quick chat and I'll help you find the direction that fits you.":R.lines.join(" ")}</p>
+            <p className="rnote">{R.weak?"That's genuinely worth talking through before you commit to one path. Book a quick chat and we'll help you find the direction that fits you.":R.lines.join(" ")}</p>
             <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:4}}>
               {R.weak?<><button className="btn gold" onClick={()=>go("services","book")}>Book a free discovery call →</button><button className="btn" style={{border:"1px solid var(--dline)",color:"var(--cream)"}} onClick={()=>pay("corePick")}>Start with Core Essentials</button></>:<><button className="btn gold" onClick={()=>pay(R.key)}>Browse the {R.name} packs →</button>{R.scaling&&<button className="btn" style={{border:"1px solid var(--dline)",color:"var(--cream)"}} onClick={()=>pay("scaleupPick")}>Add the Scale-Up packs →</button>}</>}
             </div>
             <div style={{borderTop:"1px solid var(--dline)",marginTop:24,paddingTop:20}}>
-              {quizSent?<p style={{color:"var(--gold-br)"}}>Brilliant, noted. When our email is live your results and a free checklist will come straight over.</p>:<>
+              {quizSent?<p style={{color:"var(--gold-br)"}}>Thanks, your answers are with us. We'll email your results and a free starter checklist over.</p>:<>
                 <label style={{display:"block",color:"var(--muted-l)",fontSize:14,marginBottom:8}}>Want your results and a free starter checklist emailed over?</label>
                 <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
                   <input value={quizEmail} onChange={e=>setQuizEmail(e.target.value)} placeholder="you@email.com" style={{flex:"1 1 220px",background:"var(--ink)",border:"1px solid var(--dline)",color:"var(--cream)",borderRadius:10,padding:"12px 14px",fontFamily:"inherit",fontSize:15}}/>
