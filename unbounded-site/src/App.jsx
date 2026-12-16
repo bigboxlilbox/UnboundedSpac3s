@@ -406,8 +406,8 @@ export default function App(){
         <section id="book" style={{background:"var(--white)"}}><div className="wrap book">
           <div><div className="eyebrow">Book a call</div><h2 className="h2">Free 20-minute discovery call.</h2>
             <p className="sub">Tell us where you are and what you're trying to build. We'll tell you exactly what would make the biggest difference, honestly, no hard sell.</p>
-            {["Email a quick note about your business","We'll reply to set up a time that works","Have the conversation, Zoom or phone","Walk away with clarity, whether you work with us or not"].map((s,i)=><div className="bstep" key={i}><i>{i+1}</i>{s}</div>)}
-            <div className="btags">{["No obligation","20 minutes","100% free","Zoom or phone"].map(t=><span className="btag" key={t}>{t}</span>)}</div></div>
+            {["Email a quick note about your business","We'll reply to set up a time that works","Have the conversation, Teams or phone","Walk away with clarity, whether you work with us or not"].map((s,i)=><div className="bstep" key={i}><i>{i+1}</i>{s}</div>)}
+            <div className="btags">{["No obligation","20 minutes","100% free","Teams or phone"].map(t=><span className="btag" key={t}>{t}</span>)}</div></div>
           <div className="contactcard">
             <div className="eyebrow" style={{color:"var(--gold)"}}>Get in touch</div>
             <h3 className="s" style={{fontSize:28,margin:"10px 0 16px"}}>Send us a message.</h3>
@@ -427,7 +427,7 @@ export default function App(){
               <input className="cfinput" value={cf.times} onChange={e=>cfField("times",e.target.value)} placeholder="e.g. Tue afternoon, Thu morning, Fri after 2pm"/>
               <label className="cflabel">Prefer</label>
               <select className="cfinput" value={cf.format} onChange={e=>cfField("format",e.target.value)}>
-                <option>Either</option><option>Zoom</option><option>Phone</option>
+                <option>Either</option><option>Teams</option><option>Phone</option>
               </select>
             </>):(<>
               <label className="cflabel">Your message</label>
